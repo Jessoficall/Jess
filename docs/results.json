@@ -1,0 +1,115 @@
+{
+  "folds": [
+    {
+      "trainLast": 1739638800000,
+      "validationFirst": 1739649600000,
+      "validationLast": 1739991600000,
+      "testFirst": 1740002400000,
+      "testLast": 1740862800000
+    },
+    {
+      "trainLast": 1740502800000,
+      "validationFirst": 1740513600000,
+      "validationLast": 1740855600000,
+      "testFirst": 1740866400000,
+      "testLast": 1741726800000
+    },
+    {
+      "trainLast": 1741366800000,
+      "validationFirst": 1741377600000,
+      "validationLast": 1741719600000,
+      "testFirst": 1741730400000,
+      "testLast": 1742590800000
+    },
+    {
+      "trainLast": 1742230800000,
+      "validationFirst": 1742241600000,
+      "validationLast": 1742583600000,
+      "testFirst": 1742594400000,
+      "testLast": 1743454800000
+    }
+  ],
+  "scores": {
+    "Frequency": {
+      "accuracy": 0.2916666666666667,
+      "brier": 0.6694916161133215,
+      "peerAgreement": 0.2572916666666667
+    },
+    "Persistence": {
+      "accuracy": 0.359375,
+      "brier": 0.8758836927589975,
+      "peerAgreement": 0.37979166666666664
+    },
+    "XGBoost": {
+      "accuracy": 0.4010416666666667,
+      "brier": 0.6590642864827053,
+      "peerAgreement": 0.5602083333333334
+    },
+    "LSTM": {
+      "accuracy": 0.3802083333333333,
+      "brier": 0.6628753273855482,
+      "peerAgreement": 0.5760416666666667
+    },
+    "GRU": {
+      "accuracy": 0.4,
+      "brier": 0.6549261591643785,
+      "peerAgreement": 0.5895833333333333
+    },
+    "Transformer": {
+      "accuracy": 0.396875,
+      "brier": 0.6565374600648188,
+      "peerAgreement": 0.575
+    },
+    "JESS": {
+      "accuracy": 0.396875,
+      "brier": 0.6520228808545286,
+      "peerAgreement": 0.6640625
+    }
+  },
+  "strategies": {
+    "JESS": {
+      "net": -0.15015094827417041,
+      "drawdown": -0.1637636098934111,
+      "sharpe": -5.872169138740327,
+      "trades": 97,
+      "win": 0.36082474226804123
+    },
+    "Always long 1h": {
+      "net": -0.8170551644572566,
+      "drawdown": -0.8171971427038849,
+      "sharpe": -24.972307663173076,
+      "trades": 960,
+      "win": 0.33125
+    },
+    "Buy & hold": {
+      "net": -0.14995845136175945,
+      "drawdown": -0.21969909929574127,
+      "sharpe": -2.1044508831811948,
+      "trades": 1,
+      "win": 0.0
+    },
+    "Cash": {
+      "net": 0.0,
+      "drawdown": 0.0,
+      "sharpe": null,
+      "trades": 0,
+      "win": null
+    }
+  },
+  "failures": {
+    "Lower trend / consensus": 83,
+    "Lower trend / split": 51,
+    "Higher trend / consensus": 214,
+    "Higher trend / split": 112,
+    "Lower trend / shock": 5,
+    "Volatile / consensus": 81,
+    "Volatile / shock": 2,
+    "Volatile / split": 24,
+    "Higher trend / shock": 7
+  },
+  "costs": {
+    "fee": 0.0005,
+    "spread": 0.0002,
+    "slippage": 0.0002
+  }
+}

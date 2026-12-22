@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JESS Quant AI · BTCUSDT</title>
+  <link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#"
+        ><svg width="32" height="32" viewBox="0 0 32 32">
+          <path
+            fill="#b4f85b"
+            d="M5 3H30L20 24Q18 29 12 29H1L5 21H12L17 11H2Z"
+          /></svg
+        >JESS <span>Quant AI</span></a
+      >
+      <nav>
+        <a href="#overview">Piyasa</a><a href="#models">Modeller</a
+        ><a href="#test">Backtest</a><a href="#history">Sinyaller</a>
+      </nav>
+      <select id="mode" aria-label="Veri kaynağı">
+        <option value="live">Binance · Canlı</option>
+        <option value="archive">Arşiv · 2025 Q1</option>
+      </select>
+    </div>
+  </header>
+  <main class="wrap" id="overview">
+    <div class="line">
+      <small>USDⓈ-M &nbsp; / &nbsp; SÜREKLİ VADELİ</small
+      ><small id="status" role="status">Bağlanıyor…</small>
+    </div>
+    <div class="grid">
+      <section class="market">
+        <div id="ticker"></div>
+        <div class="line">
+          <div id="ohlc"></div>
+          <div class="switch">
+            <button data-n="24">1G</button
+            ><button data-n="72" class="active">3G</button
+            ><button data-n="168">7G</button>
+          </div>
+        </div>
+        <canvas id="chart" aria-label="Saatlik fiyat mumları ve hacim"></canvas>
+        <div id="micro" class="stats"></div>
+      </section>
+      <section id="forecast">
+        <h2>Yön tahmini</h2>
+        <p>Veri doğrulanıyor…</p>
+      </section>
+    </div>
+    <div id="results" hidden>
+      <details>
+        <summary>Teknik göstergeler · son kapanış</summary>
+        <div id="technical" class="stats"></div>
+      </details>
+      <div class="grid">
+        <section id="models"></section>
+        <section id="paper"></section>
+      </div>
+      <section id="test"></section>
+      <div class="grid">
+        <section id="history"></section>
+        <section id="errors"></section>
+      </div>
+    </div>
+    <footer>
+      Araştırma amaçlıdır. Getiri garantisi yoktur. Gerçek emir gönderilmez. Tüm
+      saatler UTC. &nbsp; <a href="/docs">API ↗</a>
+    </footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>

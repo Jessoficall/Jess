@@ -1,0 +1,268 @@
+:root {
+  color-scheme: dark;
+  --bg: #0a0d11;
+  --card: #11161c;
+  --border: #252c34;
+  --muted: #96a3b3;
+  --green: #b4f85b;
+  --up: #47deb1;
+  --down: #ff778b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #eff3fa;
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  max-width: 1420px;
+  margin: auto;
+  padding: 0 4%;
+}
+header {
+  border-bottom: 1px solid var(--border);
+}
+header .wrap,
+.line,
+nav,
+.brand,
+.price {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+header .wrap {
+  height: 76px;
+  gap: 5%;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  gap: 7px;
+}
+.brand span {
+  color: var(--muted);
+  font-weight: 400;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+nav {
+  gap: 28px;
+  color: var(--muted);
+}
+nav a:hover,
+footer a,
+.accent {
+  color: var(--green);
+}
+select,
+button {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: #191f27;
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+select {
+  margin-left: auto;
+}
+.line {
+  justify-content: space-between;
+  margin: 18px 0;
+  gap: 6px;
+}
+small,
+p,
+footer,
+th,
+summary {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+small {
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(335px, 1fr);
+  gap: 16px;
+}
+section,
+details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  padding: 22px;
+  min-width: 0;
+  scroll-margin: 16px;
+}
+summary {
+  cursor: pointer;
+}
+#technical {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+}
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+h2 {
+  font-size: 18px;
+}
+h3 {
+  font-size: 28px;
+}
+.price {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.coin {
+  background: #f89d20;
+  color: white;
+  font-size: 23px;
+  text-align: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+.up {
+  color: var(--up);
+}
+.down {
+  color: var(--down);
+}
+button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+}
+button.active {
+  background: #2a3540;
+  color: white;
+}
+.switch {
+  white-space: nowrap;
+}
+#ohlc {
+  color: var(--muted);
+  font: 12px/1.6 monospace;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 296px;
+  touch-action: pan-y;
+}
+.stats {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+.stats b {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+}
+#forecast {
+  background:
+    radial-gradient(ellipse at top right, #1d2d25, transparent 60%), var(--card);
+}
+.tag {
+  font: 12px monospace;
+  color: var(--green);
+  padding: 5px 9px;
+  border: 1px solid #3f5236;
+  border-radius: 6px;
+}
+.track {
+  height: 7px;
+  border-radius: 6px;
+  background: #222b35;
+  overflow: hidden;
+  margin-top: -10px;
+}
+.track div {
+  height: 100%;
+  background: currentColor;
+}
+.scroll {
+  overflow: auto;
+  max-height: 365px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 13px;
+}
+td,
+th {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+}
+footer {
+  padding: 10px 0 35px;
+}
+svg.curve {
+  width: 100%;
+  height: 105px;
+}
+@media (max-width: 940px) {
+  .grid {
+    grid-template-columns: 100%;
+  }
+  nav {
+    display: none;
+  }
+  section {
+    padding: 16px;
+  }
+  .wrap {
+    padding: 0 3%;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
+  small {
+    font-size: 11px;
+  }
+  canvas {
+    height: 245px;
+  }
+}
