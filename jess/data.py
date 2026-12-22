@@ -23,6 +23,7 @@ def validate(raw, funding, now):
         raise ValueError("Invalid candle")
     df.index=df.open_time.astype('int64')
     # Binance records settlement a few milliseconds after the hour.
+    funding=list(funding)
     f = pd.Series([float(rate) for ts,rate in funding],index=[int(ts)//H*H for ts,rate in funding],dtype=float)
     if f.index.has_duplicates or not np.isfinite(f).all() or (f.abs()>0.1).any():
         raise ValueError("Invalid funding")
