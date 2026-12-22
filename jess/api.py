@@ -27,7 +27,7 @@ class Feed:
     def refresh(self,client):
         d=market(client)
         stamp=int(d.index[-1])
-        self.chart=dict(time=stamp,candles=bars(d.tail(240)),**snapshot(client))
+        self.chart=dict(time=stamp,candles=bars(d.tail(240)),forming=d.attrs.get("forming"),sampled=int(time.time()*1000),**snapshot(client))
         if self.report is None or self.report['latest']['time']!=stamp:
             result=run(d)
             now=int(time.time()*1000)

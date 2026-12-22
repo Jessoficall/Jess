@@ -67,6 +67,10 @@ def market(client):
     df=validate(raw,[(r['fundingTime'],r['fundingRate']) for r in funding],now)
     if not H<=now-df.index[-1]<2*H:
         raise ValueError("Stale market")
+    # The open bar is for chart display only. Never append it to model input.
+    last=raw.iloc[-1].astype(float)
+    if last.open_time==df.index[-1]+H and np.isfinite(last).all() and last.close>0:
+        df.attrs["forming"]=[int(last.open_time),*map(float,last.iloc[1:6])]
     return df
 
 
