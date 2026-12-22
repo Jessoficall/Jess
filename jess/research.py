@@ -1,4 +1,6 @@
 import json
+from threading import Lock
+from functools import wraps
 import numpy as np
 from .features import indicators
 from .models import NAMES,predict
@@ -50,6 +52,16 @@ def fold(x,y,start,end):
     return result
 
 
+_training=Lock()
+
+def synchronized(fn):
+    @wraps(fn)
+    def wrapped(*args,**kwargs):
+        with _training:
+            return fn(*args,**kwargs)
+    return wrapped
+
+@synchronized
 def run(d,blocks=3,size=96,costs=Costs()):
     x=indicators(d)
     change=(d.close/d.open-1).reindex(x.index).shift(-GAP)

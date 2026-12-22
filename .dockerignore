@@ -1,0 +1,5 @@
+*
+!jess/
+!jess/**
+!requirements.txt
+**/__pycache__/
